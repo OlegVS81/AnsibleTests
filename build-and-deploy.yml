@@ -166,7 +166,7 @@
       community.docker.docker_container:
         name: hello-app
         image: "{{ image_name }} : {{ version }}"
-        restart_police: always
+        restart_policy: always
         ports:
           - "8080:8080"
         state: started
