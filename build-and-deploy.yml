@@ -103,3 +103,12 @@
       debug:
         msg: "Successfully found WAR file: {{ war_stat.stat.path }}"
       when: war_stat.stat.exists
+
+    - name: Build Docker file from WAR
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ version }}"
+        source: build
+        build:
+          path: "{{ project_dir }}"
+          dockerfile: Dockerfile
