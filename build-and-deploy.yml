@@ -112,3 +112,10 @@
         build:
           path: "{{ project_dir }}"
           dockerfile: Dockerfile
+
+    - name: Push image to Nexus
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ version }}"
+        push: yes
+        source: local
