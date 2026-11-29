@@ -152,5 +152,5 @@
       community.docker.docker_image:
         name: "{{ image_name }}"
         tag: "{{ version }}"
-        pull: yes
+        source: pull
         
