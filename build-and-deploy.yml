@@ -1,5 +1,5 @@
 ---
-- name: Stage 1: Prepare build node, clone repo, configure Dockerr
+- name: "Stage 1: Prepare build node, clone repo, configure Docker"
   hosts: build-nodes
   become: true
   vars:
@@ -54,7 +54,7 @@
         username: admin
         password: "{{ nexus_admin_password }}"
 
-- name: Stage 2: build WAR
+- name: "Stage 2: build WAR"
   hosts: build-nodes
   become: true
   vars:
