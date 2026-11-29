@@ -162,8 +162,8 @@
         tag: "{{ version }}"
         source: pull
         
-    - name: Run run conteiner!!!
-      community.docker.docker_conteiner:
+    - name: Run container
+      community.docker.docker_container:
         name: hello-app
         image: "{{ image_name }} : {{ version }}"
         restart_police: always
