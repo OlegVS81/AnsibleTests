@@ -147,3 +147,10 @@
       systemd:
         name: docker
         state: restarted
+
+    - name: Pull image from Nexus
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ version }}"
+        pull: yes
+        
