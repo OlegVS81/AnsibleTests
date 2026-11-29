@@ -162,3 +162,11 @@
         tag: "{{ version }}"
         source: pull
         
+    - name: Run run conteiner!!!
+      community.docker.docker_conteiner:
+        name: hello-app
+        image: "{{ image_name }} : {{ version }}"
+        restart_police: always
+        port:
+          - "8080:8080"
+        state: started
