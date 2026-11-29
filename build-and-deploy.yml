@@ -16,7 +16,7 @@
       git:
         repo: "{{ repo_url }}"
         dest: "{{ project_dir }}"
-        version: masterS
+        version: master
         update: yes    
         force: no      
       become: yes
