@@ -167,6 +167,6 @@
         name: hello-app
         image: "{{ image_name }} : {{ version }}"
         restart_police: always
-        port:
+        ports:
           - "8080:8080"
         state: started
