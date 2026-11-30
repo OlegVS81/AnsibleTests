@@ -4,4 +4,4 @@
   become: true
   roles:
     - docker_setup
-    - docker_build
+    - build_app
