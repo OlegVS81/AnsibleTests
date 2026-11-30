@@ -1,2 +1,3 @@
 ---
 # vars file for roles/docker_setup
+registry: "81.26.184.88:5000"
