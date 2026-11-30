@@ -1,2 +1,9 @@
 ---
 # vars file for roles/build_app
+proj_name: "hello-1"
+build_root: "/opt/build"
+project_dir: "{{ build_root }}/{{ proj_name }}"
+repo_url: "https://github.com/OlegVS81/boxfuse-sample-java-war-hello"
+registry: "81.26.184.88:5000"
+image_name: "{{ registry }}/{{ proj_name }}"
+version: "1.0.1"

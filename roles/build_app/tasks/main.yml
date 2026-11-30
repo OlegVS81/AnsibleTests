@@ -1,2 +1,70 @@
 ---
 # tasks file for roles/build_app
+
+- name: Clone or pull project from GitHub
+  git:
+    repo: "{{ repo_url }}"
+    dest: "{{ project_dir }}"
+    version: master
+    update: yes    
+    force: no      
+  become: yes
+
+- name: Login to Nexus Docker Registry
+  docker_login:
+    registry: "{{ registry }}"
+    username: admin
+    password: "{{ nexus_admin_password }}"
+
+- name: Build WAR file with Maven
+  command: mvn clean package -DskipTests
+  args:
+    chdir: "{{ project_dir }}"
+  register: maven_build
+  failed_when: maven_build.rc != 0
+
+- name: Show Maven output on failure
+  debug:
+    msg: "{{ maven_build.stdout }}"
+  when: maven_build.failed
+
+- name: Show Maven stderr on failure
+  debug:
+    msg: "{{ maven_build.stderr }}"
+  when: maven_build.failed
+
+- name: Show Maven stderr on failure
+  debug:
+    msg: "{{ maven_build.stderr }}"
+  when: maven_build.failed
+
+- name: Verify WAR file exists
+  stat:
+    path: "{{ project_dir }}/target/hello-1.0.war"
+  register: war_stat
+
+- name: Fail if WAR not found
+  fail:
+    msg: "WAR file not found in {{ project_dir }}/target/. Check Maven build output."
+  when: not war_stat.stat.exists
+
+- name: Show success message with path
+  debug:
+    msg: "Successfully found WAR file: {{ war_stat.stat.path }}"
+  when: war_stat.stat.exists
+
+- name: Build Docker file from WAR
+  community.docker.docker_image:
+    name: "{{ image_name }}"
+    tag: "{{ version }}"
+    source: build
+    build:
+      path: "{{ project_dir }}"
+      dockerfile: Dockerfile
+
+- name: Push image to Nexus
+  community.docker.docker_image:
+    name: "{{ image_name }}"
+    tag: "{{ version }}"
+    push: yes
+    source: local
