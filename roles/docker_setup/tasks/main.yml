@@ -1,2 +1,23 @@
 ---
 # tasks file for roles/docker_setup
+- name: Install Maven if not present (Ubuntu)
+  apt:
+    name: maven
+    state: present
+    update_cache: yes
+  loop:
+    - git
+    - maven
+    - openjdk-11-jdk
+  when: ansible_os_family == "Debian"
+
+- name: Configure insecure-registries on build node
+  copy:
+    content: |
+      {
+        "insecure-registries": ["{{ registry }}"]
+      }
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
