@@ -9,7 +9,7 @@
     repo_url: "https://github.com/OlegVS81/boxfuse-sample-java-war-hello"
     registry: "81.26.184.88:5000"
     image_name: "{{ registry }}/{{ proj_name }}"
-    version: "1.0.0"
+    version: "1.0.1"
 
   tasks:
     - name: Clone or pull project from GitHub
@@ -64,7 +64,7 @@
     repo_url: "https://github.com/OlegVS81/boxfuse-sample-java-war-hello"
     registry: "81.26.184.88:5000"
     image_name: "{{ registry }}/{{ proj_name }}"
-    version: "1.0.0"
+    version: "1.0.1"
 
   tasks:
     - name: Build WAR file with Maven
@@ -126,11 +126,10 @@
   vars:
     proj_name: "hello-1"
     build_root: "/opt/build"
-    project_dir: "{{ build_root }}/{{ proj_name }}"
-    repo_url: "https://github.com/OlegVS81/boxfuse-sample-java-war-hello"
     registry: "81.26.184.88:5000"
     image_name: "{{ registry }}/{{ proj_name }}"
-    version: "1.0.0"
+    version: "1.0.1"
+    app_path: "/{{ proj_name }} 1.0"
   tasks:
 
     - name: Login to Nexus Docker Registry
@@ -171,7 +170,7 @@
           - "8080:8080"
         state: started
         healthcheck:
-          test: ["CMD-SHELL", "curl -f http://localhost:8080/hello-1.0/ || exit 1"]
+          test: ["CMD-SHELL", "curl -f http://localhost:8080{{ app_path }}/ || exit 1"]
           interval: 5s
           timeout: 5s
           retries: 3
