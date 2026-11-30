@@ -1,0 +1,6 @@
+---
+- name: "Build stage"
+  hosts: build-nodes
+  become: true
+  roles:
+    - docker_setup
