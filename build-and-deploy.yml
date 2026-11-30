@@ -170,3 +170,9 @@
         ports:
           - "8080:8080"
         state: started
+        healthcheck:
+          test: ["CMD-SHELL", "curl -f http://localhost:8080/hello-1.0/ || exit 1"]
+          interval: 5s
+          timeout: 5s
+          retries: 3
+          start_period: 40s
