@@ -1,2 +1,8 @@
 ---
 # vars file for roles/deploy_app
+proj_name: "hello-1"
+build_root: "/opt/build"
+registry: "81.26.184.88:5000"
+image_name: "{{ registry }}/{{ proj_name }}"
+version: "1.0.1"
+app_path: "/{{ proj_name }} 1.0"

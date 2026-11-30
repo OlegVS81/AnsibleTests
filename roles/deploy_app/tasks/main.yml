@@ -1,2 +1,44 @@
 ---
 # tasks file for roles/deploy_app
+- name: Login to Nexus Docker Registry
+  docker_login:
+    registry: "{{ registry }}"
+    username: admin
+    password: "{{ nexus_admin_password }}"
+
+- name: Configure insecure-registries on deploy node (do can work with Docker-nexus with http)
+  copy:
+    content: |
+      {
+        "insecure-registries": ["{{ registry }}"]
+      }
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Restart Docker on deploy node
+  systemd:
+    name: docker
+    state: restarted
+
+- name: Pull image from Nexus
+  community.docker.docker_image:
+    name: "{{ image_name }}"
+    tag: "{{ version }}"
+    source: pull
+    
+- name: Run container
+  community.docker.docker_container:
+    name: hello-app
+    image: "{{ image_name }}:{{ version }}"
+    restart_policy: always
+    ports:
+      - "8080:8080"
+    state: started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080{{ app_path }}/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 40s

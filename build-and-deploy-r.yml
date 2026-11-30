@@ -5,3 +5,8 @@
   roles:
     - docker_setup
     - build_app
+- name: "Deploy stage"
+  hosts: deploy-nodes
+  become: true
+  roles:
+    - deploy_app
