@@ -120,7 +120,6 @@
         tag: "{{ version }}"
         push: yes
         source: local
-        force_source: true
 
 - name: "Stage 3: Deploy to deploy node"
   hosts: deploy-nodes
