@@ -109,6 +109,7 @@
         name: "{{ image_name }}"
         tag: "{{ version }}"
         source: build
+        force_source: true
         build:
           path: "{{ project_dir }}"
           dockerfile: Dockerfile
@@ -119,6 +120,7 @@
         tag: "{{ version }}"
         push: yes
         source: local
+        force_source: true
 
 - name: "Stage 3: Deploy to deploy node"
   hosts: deploy-nodes
@@ -160,6 +162,7 @@
         name: "{{ image_name }}"
         tag: "{{ version }}"
         source: pull
+        force_source: true
         
     - name: Run container
       community.docker.docker_container:
